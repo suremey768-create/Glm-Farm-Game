@@ -101,4 +101,14 @@ A 60 FPS target is desirable, not a claim. Record device, browser, scene size, r
 
 ## 10. Deployment strategy
 
-Develop locally first. Keep the API and database deployable independently from the static web client. Select hosting only after a small online prototype exists and current free-tier limits are verified. No architecture decision may assume that a free hosting tier is permanent or suitable for production.
+The project follows the **Zero-Cost Until Revenue** policy recorded in ADR 0002.
+
+- Before the first game revenue, use only hosting and infrastructure plans that are genuinely free for the intended use. Do not incur paid hosting, database, storage, or operational subscriptions.
+- The initial deployment candidate is a static web host/CDN plus a serverless or edge API and a free PostgreSQL tier. The exact providers must be selected only after current terms, quotas, commercial-use eligibility, inactivity behavior, backup options, and data-export paths are checked.
+- Keep the static client, API, and database independently deployable. Keep domain rules and persistence interfaces provider-neutral so the API and database can be migrated without rewriting game logic.
+- Do not assume free tiers are permanent, production-grade, or guaranteed to meet a target concurrency. Measure request volume, CPU time, database connections/compute, storage, bandwidth, cold starts, and error rates under representative load.
+- Before public release, document free-tier limits, operational risks, backup/restore procedure, and a tested migration path. Never promise uninterrupted service or a player capacity based only on published request quotas.
+- After the first revenue, do not automatically spend all proceeds on hosting. Upgrade only when available revenue can sustainably cover the server, database, backups, monitoring, and any required migration. Preserve a cash buffer and migrate player data with integrity checks.
+- If a free provider's terms prohibit the intended commercial use, or its reliability/data-loss risk is unacceptable, do not use it for the public commercial release; reassess the launch scope or wait until a compliant option is affordable.
+
+Hosting choices are operational decisions and must not leak into `game-core` or the game protocol.
