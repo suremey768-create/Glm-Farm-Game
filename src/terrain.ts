@@ -20,3 +20,27 @@ export function sculptTerrain(project: TerrainProject, cx: number, cz: number, r
     }
   return next;
 }
+
+/** Builds four terrain side walls from the live edge heights down to a fixed bottom. */
+export function createBoundaryVertices(project: TerrainProject, bottomY = -4.5): Float32Array {
+  const { size, heights } = project;
+  if (!Number.isFinite(bottomY) || bottomY >= -4) throw new Error('Boundary bottom must be below the terrain minimum height.');
+  const half = size / 2;
+  const vertices: number[] = [];
+  const addQuad = (a: [number, number, number], b: [number, number, number], c: [number, number, number], d: [number, number, number]) => {
+    vertices.push(...a, ...b, ...c, ...a, ...c, ...d);
+  };
+  for (let i = 0; i < size - 1; i++) {
+    const x0 = i - half, x1 = i + 1 - half;
+    const z0 = i - half, z1 = i + 1 - half;
+    const north0 = heights[i]!, north1 = heights[i + 1]!;
+    const south0 = heights[(size - 1) * size + i]!, south1 = heights[(size - 1) * size + i + 1]!;
+    const west0 = heights[i * size]!, west1 = heights[(i + 1) * size]!;
+    const east0 = heights[i * size + size - 1]!, east1 = heights[(i + 1) * size + size - 1]!;
+    addQuad([x0, north0, -half], [x1, north1, -half], [x1, bottomY, -half], [x0, bottomY, -half]);
+    addQuad([x1, south1, half], [x0, south0, half], [x0, bottomY, half], [x1, bottomY, half]);
+    addQuad([-half, west0, z0], [-half, west1, z1], [-half, bottomY, z1], [-half, bottomY, z0]);
+    addQuad([half, east1, z1], [half, east0, z0], [half, bottomY, z0], [half, bottomY, z1]);
+  }
+  return new Float32Array(vertices);
+}
