@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { createTerrain, sculptTerrain, type TerrainProject } from './terrain';
+import { createBoundaryVertices, createTerrain, sculptTerrain, type TerrainProject } from './terrain';
 import './style.css';
 const viewport=document.querySelector<HTMLDivElement>('#viewport')!,status=document.querySelector<HTMLSpanElement>('#project-status')!;
 const tool=document.querySelector<HTMLSelectElement>('#tool')!,brushSize=document.querySelector<HTMLInputElement>('#brush-size')!,brushStrength=document.querySelector<HTMLInputElement>('#brush-strength')!,sizeSelect=document.querySelector<HTMLSelectElement>('#terrain-size')!;
@@ -14,11 +14,17 @@ scene.add(new THREE.HemisphereLight(0xe4f2ff,0x78634c,2));const sun=new THREE.Di
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:'#718a63',roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-4.2;floor.receiveShadow=true;scene.add(floor);
 const terrainGroup=new THREE.Group();scene.add(terrainGroup);const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 const brush=new THREE.Mesh(new THREE.RingGeometry(.92,1,48),new THREE.MeshBasicMaterial({color:'#fff4b8',side:THREE.DoubleSide,depthTest:false}));brush.rotation.x=-Math.PI/2;brush.visible=false;brush.renderOrder=10;scene.add(brush);
-function buildTerrain(){terrainGroup.clear();const n=project.size,g=new THREE.PlaneGeometry(n,n,n-1,n-1);g.rotateX(-Math.PI/2);const p=g.attributes.position as THREE.BufferAttribute;
+function buildTerrain(){
+ for(const child of terrainGroup.children){const mesh=child as THREE.Mesh;mesh.geometry.dispose();const material=mesh.material;if(Array.isArray(material))material.forEach(m=>m.dispose());else material.dispose();}
+ terrainGroup.clear();
+ const n=project.size,g=new THREE.PlaneGeometry(n,n,n-1,n-1);g.rotateX(-Math.PI/2);const p=g.attributes.position as THREE.BufferAttribute;
  for(let z=0;z<n;z++)for(let x=0;x<n;x++)p.setY(z*n+x,project.heights[z*n+x]!);g.computeVertexNormals();
  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#78a85d',roughness:.96}));m.castShadow=true;m.receiveShadow=true;terrainGroup.add(m);
- const base=new THREE.Mesh(new THREE.BoxGeometry(n,1.2,n),new THREE.MeshStandardMaterial({color:'#76513a',roughness:1}));base.position.y=-.72;base.castShadow=true;base.receiveShadow=true;terrainGroup.add(base);
- document.querySelector('#terrain-stats')!.textContent=n+' × '+n+' vertices';}
+ const wallGeometry=new THREE.BufferGeometry();wallGeometry.setAttribute('position',new THREE.BufferAttribute(createBoundaryVertices(project),3));wallGeometry.computeVertexNormals();
+ const walls=new THREE.Mesh(wallGeometry,new THREE.MeshStandardMaterial({color:'#76513a',roughness:1,side:THREE.DoubleSide}));walls.castShadow=true;walls.receiveShadow=true;terrainGroup.add(walls);
+ const bottom=new THREE.Mesh(new THREE.PlaneGeometry(n,n),new THREE.MeshStandardMaterial({color:'#76513a',roughness:1,side:THREE.DoubleSide}));bottom.rotation.x=-Math.PI/2;bottom.position.y=-4.5;bottom.receiveShadow=true;terrainGroup.add(bottom);
+ document.querySelector('#terrain-stats')!.textContent=n+' × '+n+' vertices';
+}
 function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
 new ResizeObserver(resize).observe(viewport);resize();buildTerrain();
 function markDirty(){dirty=true;status.textContent='Unsaved changes';}
