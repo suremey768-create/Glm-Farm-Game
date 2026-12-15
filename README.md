@@ -10,9 +10,32 @@ A browser-first, mobile-friendly 3D farming and progression game inspired by the
 - **Initial release principle:** one complete, testable gameplay slice before adding breadth.
 - **Initial economy:** virtual, closed-loop game currency only. No crypto, NFTs, cash-out, or player-to-player marketplace in the MVP.
 
-## Current phase
+## Current implementation branch
 
-**M0 — project definition and architecture.** This phase establishes scope, boundaries, architecture decisions, and acceptance criteria. It does not claim that a playable game exists.
+The project baseline on `main` contains product and architecture documentation. The first browser implementation is being developed on `feat/farm-terrain-editor-m1`.
+
+### Terrain Editor M1
+
+A browser-only, non-AI terrain authoring foundation built with Vite, TypeScript, and Three.js.
+
+- Editable heightfield with raise, lower, and smooth brushes.
+- Orbit camera and zoom.
+- JSON heightfield project export.
+- Binary GLB terrain export.
+- No Blender, AI API, backend, or paid service required.
+
+See [Terrain Editor M1 acceptance contract](docs/terrain-editor/M1-acceptance.md).
+
+Run locally:
+
+```bash
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+M1 is not accepted until tests/build and manual browser checks are run. Known limitations are recorded in the acceptance contract.
 
 ## Documentation
 
@@ -20,6 +43,7 @@ A browser-first, mobile-friendly 3D farming and progression game inspired by the
 - [Architecture](docs/ARCHITECTURE.md)
 - [MVP scope and acceptance](docs/MVP.md)
 - [ADR 0001 — platform and architecture](docs/adr/0001-platform-and-architecture.md)
+- [ADR 0002 — zero-cost hosting until revenue](docs/adr/0002-zero-cost-hosting-until-revenue.md)
 
 ## Non-goals for the MVP
 
@@ -38,5 +62,3 @@ A browser-first, mobile-friendly 3D farming and progression game inspired by the
 4. Prefer small milestones with explicit tests and evidence.
 5. Keep the web client usable on low-end mobile hardware.
 6. Do not claim a feature is complete unless it is implemented and verified.
-
-See the linked documents before implementation begins.
