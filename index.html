@@ -1,11 +1,73 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#111827"/><title>GLM Farm — Terrain Editor</title></head>
-<body><div id="app">
-<header class="topbar"><div class="brand"><span class="brand-mark">G</span><div><strong>GLM FARM</strong><small>TERRAIN EDITOR · M1</small></div></div><div class="top-actions"><span id="project-status">Unsaved project</span><button id="save-project" class="button secondary">Save project</button><button id="export-glb" class="button primary">Export GLB</button></div></header>
-<main class="workspace"><aside class="panel left-panel"><div class="panel-heading"><span>TOOLS</span><span class="muted">01 / TERRAIN</span></div>
-<label class="field-label" for="tool">Editing tool</label><select id="tool"><option value="raise">Raise terrain</option><option value="lower">Lower terrain</option><option value="smooth">Smooth terrain</option></select>
-<label class="field-label" for="brush-size">Brush radius <output id="brush-size-value">4</output></label><input id="brush-size" type="range" min="1" max="12" value="4"/>
-<label class="field-label" for="brush-strength">Brush strength <output id="brush-strength-value">0.35</output></label><input id="brush-strength" type="range" min="5" max="100" value="35"/>
-<div class="separator"></div><div class="panel-heading">TERRAIN</div><label class="field-label" for="terrain-size">Terrain size</label><select id="terrain-size"><option value="32">32 × 32</option><option value="48" selected>48 × 48</option><option value="64">64 × 64</option></select><button id="reset-terrain" class="button secondary full">Reset terrain</button><div class="hint">Drag on the terrain to sculpt. Orbit with right mouse / two fingers. Scroll or pinch to zoom.</div></aside>
-<section class="viewport" aria-label="3D terrain viewport"><div class="viewport-label"><span class="live-dot"></span>3D VIEWPORT <span class="muted">· PERSPECTIVE</span></div><div id="viewport"></div><div class="viewport-footer"><span>SCULPT MODE</span><span id="terrain-stats">48 × 48 vertices</span></div></section>
-<aside class="panel right-panel"><div class="panel-heading">PROJECT</div><div class="stat-card"><small>ASSET TYPE</small><strong>Procedural terrain</strong></div><div class="stat-card"><small>EXPORT FORMAT</small><strong>glTF Binary (.glb)</strong></div><div class="stat-card"><small>EDITOR MODE</small><strong>Local · No AI</strong></div><div class="separator"></div><div class="panel-heading">M1 SCOPE</div><ul class="scope-list"><li>Editable height field</li><li>Raise / lower / smooth</li><li>Orbit camera</li><li>JSON project save</li><li>GLB export</li></ul><p class="hint">M1 is a foundation. Water channels, terraces, vegetation and asset placement are later milestones.</p></aside></main></div><script type="module" src="/src/main.ts"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="WorldForge Studio — browser-based terrain and low-poly asset creation." />
+  <title>WorldForge Studio — World Builder</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">W</span>
+        <div><strong>WORLDFORGE</strong><small>STUDIO · WORLD BUILDER</small></div>
+      </div>
+      <div class="top-actions">
+        <span id="project-status">Unsaved project</span>
+        <button id="save-project" class="button secondary">Save project</button>
+        <button id="export-glb" class="button primary">Export GLB</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="panel left-panel">
+        <div class="panel-heading"><span>WORLD TOOLS</span><span class="muted">01 / TERRAIN</span></div>
+        <label class="field-label" for="tool">Editing tool</label>
+        <select id="tool">
+          <option value="raise">Raise terrain</option>
+          <option value="lower">Lower terrain</option>
+          <option value="smooth">Smooth terrain</option>
+        </select>
+        <label class="field-label" for="brush-size">Brush radius <output id="brush-size-value">4</output></label>
+        <input id="brush-size" type="range" min="1" max="12" value="4" />
+        <label class="field-label" for="brush-strength">Brush strength <output id="brush-strength-value">0.35</output></label>
+        <input id="brush-strength" type="range" min="5" max="100" value="35" />
+        <div class="separator"></div>
+        <div class="panel-heading">TERRAIN SETTINGS</div>
+        <label class="field-label" for="terrain-size">Terrain size</label>
+        <select id="terrain-size">
+          <option value="32">32 × 32</option>
+          <option value="48" selected>48 × 48</option>
+          <option value="64">64 × 64</option>
+        </select>
+        <button id="reset-terrain" class="button secondary full">Reset terrain</button>
+        <div class="hint">Drag to sculpt. Use right mouse / two fingers to orbit. Scroll or pinch to zoom.</div>
+      </aside>
+      <section class="viewport" aria-label="3D world viewport">
+        <div class="viewport-label"><span class="live-dot"></span>WORLD VIEWPORT <span class="muted">· PERSPECTIVE</span></div>
+        <div id="viewport"></div>
+        <div class="viewport-footer"><span>TERRAIN EDIT MODE</span><span id="terrain-stats">48 × 48 vertices</span></div>
+      </section>
+      <aside class="panel right-panel">
+        <div class="panel-heading">PROJECT</div>
+        <div class="stat-card"><small>WORKSPACE</small><strong>World Builder</strong></div>
+        <div class="stat-card"><small>SCENE CONTENT</small><strong>Procedural terrain</strong></div>
+        <div class="stat-card"><small>EXPORT FORMAT</small><strong>glTF Binary (.glb)</strong></div>
+        <div class="stat-card"><small>CORE MODE</small><strong>Local · No AI required</strong></div>
+        <div class="separator"></div>
+        <div class="panel-heading">FOUNDATION SCOPE</div>
+        <ul class="scope-list">
+          <li>Editable heightfield</li>
+          <li>Raise / lower / smooth</li>
+          <li>Orbit camera</li>
+          <li>JSON terrain export</li>
+          <li>GLB terrain export</li>
+        </ul>
+        <p class="hint">Asset Factory, project reopening, terrain painting, and world assembly are planned milestones—not completed features.</p>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
