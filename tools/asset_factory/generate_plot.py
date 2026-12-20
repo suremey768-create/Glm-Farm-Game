@@ -143,7 +143,7 @@ def build_plot(seed: int = 7) -> trimesh.Scene:
     # Small corner caps and restrained dark fasteners.
     for sx in (-1, 1):
         for sz in (-1, 1):
-            cap = _chamfered_box((0.205, 0.075, 0.205), 0.025)
+            cap = _chamfered_box((0.17, 0.075, 0.17), 0.025)
             cap.apply_translation((sx * 1.105, 0.365, sz * 1.105))
             _paint_faces(cap, (151, 99, 54), rng, strength=0.07)
             scene.add_geometry(cap, node_name=f"corner_cap_{sx}_{sz}", geom_name=f"corner_cap_{sx}_{sz}")
