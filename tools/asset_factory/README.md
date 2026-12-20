@@ -26,6 +26,12 @@ Optional deterministic variations:
 python tools/asset_factory/generate_plot.py --seed 23 --output artifacts/farming_plot_seed23.glb
 ```
 
+Run the structural checks without invoking GitHub Actions:
+
+```bash
+python -m unittest discover -s tools/asset_factory -p "test_*.py"
+```
+
 ## Current scope
 
 - Y-up coordinates and a documented 2.4 × 2.4 world-unit footprint.
