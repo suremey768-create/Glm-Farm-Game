@@ -1,6 +1,6 @@
 # Farming Plot Family — Design Contract v1
 
-Status: approved gameplay rules; visual direction pending review.
+Status: gameplay rules and shared visual art direction approved; individual models pending visual review.
 
 ## 1. Merge rule (locked)
 
@@ -23,7 +23,11 @@ Status: approved gameplay rules; visual direction pending review.
 - Y-up coordinates; origin at the center of the ground-contact footprint.
 - All geometry must stay within the documented footprint unless a deliberate overhang is documented and accepted.
 - Shared camera readability: silhouette and level identity must remain distinguishable at the game's default isometric mobile view.
-- Consistent stylized semi-realistic art direction: natural materials, readable forms, restrained detail, soft bevels; avoid flat low-poly placeholders and noisy micro-detail.
+- **Approved art direction: mature semi-realistic with a restrained fantasy influence.** The plot must read first as a believable, usable agricultural bed, with carefully art-directed proportions, materials, and details that make it visually distinctive as a premium game asset.
+- Use natural, convincing materials (especially timber and cultivated soil), rich but controlled colors, believable construction, subtle stylization, soft edge treatment, and intentional lighting response.
+- Fantasy influence is limited to tasteful artistic shaping and controlled visual emphasis. It must not turn the asset into a toy, children's illustration, or exaggerated cartoon prop.
+- Avoid childish/cutesy styling, toy-like proportions, bright candy colors, excessive ornaments, decorative clutter, and arbitrary fantasy objects such as crystals or mushrooms.
+- Also avoid sterile photorealism, flat low-poly placeholders, generic primitive assemblies, and noisy micro-detail. Detail must support form, material, construction, or gameplay readability.
 - No crop, seedling, labels, UI badges, or floating level markers in the plot model.
 - Keep geometry/material complexity appropriate for multiple plots in a mobile scene.
 
@@ -57,8 +61,9 @@ A level is not accepted because its script runs or its GLB exports. Acceptance r
 - coherent materials and lighting response;
 - no crop/growth content baked into the plot;
 - acceptable geometry/material budget;
-- visual review in a representative game scene.
+- visual review in a representative game scene;
+- explicit user approval of the visual result.
 
 ## 7. Current status
 
-The existing farming_plot_v01.glb is an unapproved technical prototype. Its successful export and structural unit tests do not constitute visual approval. Do not use it as the family style reference or propagate its design to higher levels.
+The existing farming_plot_v01.glb and subsequent procedural iterations are unapproved technical prototypes. Successful export and structural unit tests do not constitute visual approval. Do not use an unapproved model as the family style reference or propagate its design to higher levels.
