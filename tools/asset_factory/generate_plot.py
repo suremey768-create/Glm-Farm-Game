@@ -136,9 +136,9 @@ def build_plot(seed: int = 7) -> trimesh.Scene:
             add_component(scene, f"corner_post_{sx}_{sz}", (x, 0.205, z),
                           (0.205, 0.36, 0.205), (132, 86, 52), rng, 0.025)
             # Small recessed-looking wooden pegs: subtle construction detail, not decoration.
-            peg = trimesh.creation.cylinder(radius=0.025, height=0.009, sections=12)
-            peg.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, (1, 0, 0)))
-            peg.apply_translation((x, 0.205, z - sz * 0.104))
+            peg = trimesh.creation.icosphere(subdivisions=2, radius=1.0)
+            peg.vertices *= np.array((0.025, 0.025, 0.008))
+            peg.apply_translation((x, 0.205, z + sz * 0.104))
             paint(peg, (65, 43, 29), rng, 0.01)
             add_mesh(scene, f"joinery_peg_{sx}_{sz}", peg)
 
