@@ -78,7 +78,7 @@ def make_soil_surface(resolution: int = 72) -> trimesh.Trimesh:
             y = soil_height(float(x), float(z))
             vertices.append((x, y, z))
             # Broad tonal changes make the planting rows readable; no random grain noise.
-            channel = min(
+            channel = max(
                 np.exp(-((x + 0.34) / 0.11) ** 2),
                 np.exp(-((x - 0.34) / 0.11) ** 2),
             )
