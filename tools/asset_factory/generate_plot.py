@@ -7,7 +7,7 @@ import numpy as np
 import trimesh
 
 FOOTPRINT = 2.4
-GENERATOR_VERSION = "0.4.1"
+GENERATOR_VERSION = "0.4.2"
 
 def box_mesh(size, bevel):
     hx,hy,hz=(v/2 for v in size); b=min(bevel,hx*.4,hy*.4,hz*.4)
@@ -103,7 +103,7 @@ def build_plot(seed=7):
 
 def main():
     p=argparse.ArgumentParser(description="Generate WorldForge farming plot Level 1.")
-    p.add_argument("--output",type=Path,default=Path("artifacts/farming_plot_level_01_v041.glb"))
+    p.add_argument("--output",type=Path,default=Path("artifacts/farming_plot_level_01_v042.glb"))
     p.add_argument("--seed",type=int,default=7); args=p.parse_args()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     scene=build_plot(args.seed); args.output.write_bytes(scene.export(file_type="glb"))
