@@ -1,10 +1,7 @@
-"""Lightweight structural tests for the first plot generator."""
+"""Structural tests for the WorldForge Level 1 plot generator."""
 import unittest
-
 import numpy as np
-
-from generate_plot import FOOTPRINT, build_plot
-
+from generate_plot import FOOTPRINT, GENERATOR_VERSION, build_plot
 
 class PlotGeneratorTests(unittest.TestCase):
     def test_seed_is_deterministic(self):
@@ -14,22 +11,31 @@ class PlotGeneratorTests(unittest.TestCase):
         for name in first.geometry:
             np.testing.assert_allclose(first.geometry[name].vertices, second.geometry[name].vertices)
 
-    def test_expected_components_exist(self):
+    def test_level_one_components_exist(self):
         scene = build_plot(seed=3)
         names = set(scene.geometry)
-        self.assertIn("sculpted_soil_surface", names)
+        self.assertIn("cultivated_soil_surface", names)
         self.assertIn("soil_body", names)
-        self.assertIn("frame_front", names)
-        self.assertIn("frame_back", names)
-        self.assertGreaterEqual(len(names), 25)
+        self.assertIn("timber_front_rail", names)
+        self.assertIn("timber_back_rail", names)
+        self.assertIn("corner_joinery_-1_-1", names)
+        self.assertGreaterEqual(len(names), 18)
 
-    def test_footprint_contract(self):
+    def test_footprint_and_level_contract(self):
         self.assertEqual(FOOTPRINT, 2.4)
+        self.assertEqual(GENERATOR_VERSION, "0.2.0")
         scene = build_plot(seed=5)
         bounds = scene.bounds
         self.assertLessEqual(float(bounds[1][0] - bounds[0][0]), FOOTPRINT + 0.001)
         self.assertLessEqual(float(bounds[1][2] - bounds[0][2]), FOOTPRINT + 0.001)
+        self.assertEqual(scene.metadata["level"], 1)
+        self.assertEqual(scene.metadata["footprint"], [2.4, 2.4])
 
+    def test_geometry_is_finite(self):
+        scene = build_plot(seed=11)
+        for geometry in scene.geometry.values():
+            self.assertTrue(np.isfinite(geometry.vertices).all())
+            self.assertTrue(np.isfinite(geometry.faces).all())
 
 if __name__ == "__main__":
     unittest.main()
