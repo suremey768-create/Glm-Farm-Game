@@ -1,46 +1,48 @@
 # WorldForge Asset Factory — Python Plot Generator
 
-This is the first executable slice of the independent asset-production pipeline.
-It generates a standalone farming-plot GLB; it does not modify the game scene.
+The generator creates standalone GLB farming plots and does not modify the game scene.
 
 ## Requirements
 
 - Python 3.11+
-- Packages in `requirements.txt`
+- Packages listed in `requirements.txt`
 
-Install once:
+Install dependencies once:
 
 ```bash
 python -m pip install -r tools/asset_factory/requirements.txt
 ```
 
-Generate the reference asset:
+## Generate Level 1
 
 ```bash
-python tools/asset_factory/generate_plot.py --output artifacts/farming_plot_v01.glb
+python tools/asset_factory/generate_plot.py --output artifacts/farming_plot_level_01_v02.glb
 ```
 
-Optional deterministic variations:
+Optional deterministic seed:
 
 ```bash
-python tools/asset_factory/generate_plot.py --seed 23 --output artifacts/farming_plot_seed23.glb
+python tools/asset_factory/generate_plot.py --seed 23 --output artifacts/farming_plot_level_01_seed23.glb
 ```
 
-Run the structural checks without invoking GitHub Actions:
+Run structural tests locally (no GitHub Actions required):
 
 ```bash
 python -m unittest discover -s tools/asset_factory -p "test_*.py"
 ```
 
-## Current scope
+## Level 1 v0.2 scope
 
-- Y-up coordinates and a documented 2.4 × 2.4 world-unit footprint.
-- Beveled wooden frame members, sculpted soil beds/furrows, irregular soil clods and restrained corner fasteners.
-- Deterministic generation from a seed.
-- GLB export plus a JSON sidecar describing dimensions, origin and generator settings.
+- Fixed 2.4 × 2.4 world-unit footprint; Y-up; origin at ground-contact center.
+- Four bevelled timber retaining rails with subtle joinery and restrained grain accents.
+- Cultivated soil surface with three broad planting crowns and two shallow irrigation channels.
+- Crop and growth-stage assets are deliberately excluded.
+- Deterministic generation and JSON sidecar metadata.
 
-## Important limits
+## Acceptance status
 
-This is a first generator prototype, not an approved production asset. It has not yet been rendered inside the My Land game or profiled on a mobile device. The visual acceptance decision remains manual: inspect the GLB in the same isometric camera, lighting and on-screen size used by the game. Do not copy its style to other assets until the reference plot passes that review.
+Level 1 v0.2 is a visual prototype pending user review. Successful export and structural tests do not mean visual approval. Review it at the game's default isometric camera and mobile on-screen scale before building Level 2 or Level 3. Do not treat the previous v0.1 prototype as the family reference.
 
-The generator uses Python geometry and vertex colors; it does not require Blender. The next iterations should improve the actual silhouette and material response based on the rendered result, not add random detail for its own sake.
+## Family contract
+
+All plot levels retain the same 2 × 2-cell gameplay footprint and ground-contact pivot. Two plots of the same level merge into one plot of the next level. Plot level changes structure and production tier; crops and growth stages remain separate.
