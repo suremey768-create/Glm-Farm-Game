@@ -1,6 +1,28 @@
 # Farming Plot — Level 1 Visual Brief
 
-Status: production brief; model not yet visually approved.
+Status: visual concept direction approved by the user; production GLB not yet approved.
+
+## Approved visual concept
+
+The user approved the overall form shown in the Level 1 concept reference: a square, raised cultivated bed with a sturdy natural-timber retaining frame and a rich, visibly shaped soil surface. This approval is for the overall design direction and proportions only; it is not approval of a generated 3D model.
+
+The intended art direction is mature semi-realistic with restrained fantasy influence. The asset must look like a believable, usable agricultural bed rendered to a polished professional game-art standard, not a toy or children's illustration.
+
+### Keep from the concept
+
+- Clear square raised-bed silhouette.
+- Sturdy timber retaining frame with crafted beam profiles and credible corner joinery.
+- Natural wood character, restrained weathering, and visible but controlled construction detail.
+- Rich cultivated soil with broad, readable ridges and subtle furrows/channels.
+- Warm, natural, balanced material colors and soft, believable lighting response.
+
+### Exclude from the plot asset itself
+
+- Grass, ground cover, rocks, dirt scatter, or any environmental dressing outside the 2 × 2 footprint.
+- Sprouts, seedlings, crops, seeds, or growth-stage elements inside the soil. Crop content remains separate game assets/layers.
+- Decorative clutter, fantasy props, labels, tools, UI elements, or floating level markers.
+
+The concept image is a visual direction reference, not a literal modeling specification. Geometry must follow the technical constraints below.
 
 ## Design intent
 
@@ -41,6 +63,7 @@ A compact, carefully built starter farming bed. It should feel like a real, usab
 2. Does the wood look like constructed timber rather than plain rectangular bars?
 3. Is the soil shape readable without excessive noise?
 4. Can the player distinguish the soil area from the retaining frame at mobile scale?
-5. Does the asset fit the chosen semi-realistic, mildly stylized art direction?
+5. Does the asset fit the approved mature semi-realistic, mildly stylized art direction?
+6. Are all environmental dressing and crop/growth elements excluded from the plot GLB?
 
-Level 1 is the family reference only after the user explicitly approves it. Levels 2 and 3 must not be built by merely adding ornaments to an unapproved Level 1.
+Level 1 is the family reference only after the user explicitly approves the finished 3D asset. Levels 2 and 3 must not be built by merely adding ornaments to an unapproved Level 1.
