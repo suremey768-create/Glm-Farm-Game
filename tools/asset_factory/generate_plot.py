@@ -7,7 +7,7 @@ import numpy as np
 import trimesh
 
 FOOTPRINT = 2.4
-GENERATOR_VERSION = "0.4.0"
+GENERATOR_VERSION = "0.4.1"
 
 def box_mesh(size, bevel):
     hx,hy,hz=(v/2 for v in size); b=min(bevel,hx*.4,hy*.4,hz*.4)
@@ -45,7 +45,7 @@ def soil_height(x,z):
     return .405+crowns-furrows+.002*np.cos(z*2)
 
 def soil_surface(res=72):
-    xs=np.linspace(-.995,.995,res); zs=np.linspace(-.995,.995,res)
+    xs=np.linspace(-1.01,1.01,res); zs=np.linspace(-1.01,1.01,res)
     verts=[]; colors=[]; faces=[]
     for z in zs:
         for x in xs:
@@ -53,7 +53,7 @@ def soil_surface(res=72):
             f=max(np.exp(-((x+.33)/.17)**2),np.exp(-((x-.33)/.17)**2))
             c=max(np.exp(-((x-v)/.34)**2) for v in (-.66,0,.66))
             tone=1-.06*f+.02*c
-            colors.append((int(105*tone),int(63*tone),int(36*tone),255))
+            colors.append((int(126*tone),int(72*tone),int(38*tone),255))
     for iz in range(res-1):
         for ix in range(res-1):
             a=iz*res+ix; b=a+1; c=a+res; d=c+1
@@ -64,7 +64,8 @@ def soil_surface(res=72):
 
 def build_plot(seed=7):
     rng=np.random.default_rng(seed); scene=trimesh.Scene()
-    dark=(83,54,36); mid=(112,72,44); light=(132,88,54)
+    # Distinct material palette: dark walnut, warm boards, honey-toned posts.
+    dark=(66,41,27); mid=(119,70,39); light=(166,116,65)
     # Underframe skids and tall corner uprights create a new outer silhouette.
     for side,z in (("front",-.78),("back",.78)):
         add_box(scene,f"base_skid_{side}",(0,.065,z),(1.92,.11,.14),dark,rng,.018)
@@ -74,7 +75,7 @@ def build_plot(seed=7):
             add_box(scene,f"corner_upright_{sx}_{sz}",(x,.285,z),(.19,.53,.19),light,rng,.025)
     # Three visible board courses replace the old single thick rail on all four sides.
     for level,y in enumerate((.135,.265,.395),start=1):
-        color=mid if level!=2 else (120,78,48)
+        color={1:(119,70,39),2:(151,94,51),3:(132,76,40)}[level]
         for side,z in (("front",-1.075),("back",1.075)):
             add_box(scene,f"{side}_wall_board_course_{level}",(0,y,z),(2.13,.105,.125),color,rng,.018)
         for side,x in (("left",-1.075),("right",1.075)):
@@ -85,8 +86,10 @@ def build_plot(seed=7):
             x,z=sx*1.075,sz*1.075
             add_brace(scene,f"corner_brace_frontback_{sx}_{sz}",(sx*.77,.075,z),(sx*1.005,.285,z),dark,rng)
             add_brace(scene,f"corner_brace_sides_{sx}_{sz}",(x,.075,sz*.77),(x,.285,sz*1.005),dark,rng)
-    soil=box_mesh((1.98,.285,1.98),.025); soil.apply_translation((0,.255,0))
-    paint(soil,(76,45,27),rng,.018); scene.add_geometry(soil,node_name="soil_volume",geom_name="soil_volume")
+    # Soil slightly overlaps the inner board faces to eliminate perimeter seams.
+    # Its top overlaps the cultivated surface by 5 mm.
+    soil=box_mesh((2.04,.30,2.04),.025); soil.apply_translation((0,.26,0))
+    paint(soil,(65,37,23),rng,.018); scene.add_geometry(soil,node_name="soil_volume",geom_name="soil_volume")
     scene.add_geometry(soil_surface(),node_name="cultivated_soil_ridges_and_furrows",geom_name="cultivated_soil_ridges_and_furrows")
     scene.metadata.update({
         "asset_id":"farming_plot_level_01","generator":"WorldForge Asset Factory",
@@ -100,7 +103,7 @@ def build_plot(seed=7):
 
 def main():
     p=argparse.ArgumentParser(description="Generate WorldForge farming plot Level 1.")
-    p.add_argument("--output",type=Path,default=Path("artifacts/farming_plot_level_01_v04.glb"))
+    p.add_argument("--output",type=Path,default=Path("artifacts/farming_plot_level_01_v041.glb"))
     p.add_argument("--seed",type=int,default=7); args=p.parse_args()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     scene=build_plot(args.seed); args.output.write_bytes(scene.export(file_type="glb"))
