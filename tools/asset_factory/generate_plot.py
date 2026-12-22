@@ -144,7 +144,7 @@ def build_plot(seed: int = 7) -> trimesh.Scene:
 
     # Restrained lengthwise grain relief on the outward-facing long beam faces.
     grain = (75, 45, 29)
-    for side, z in (("front", -1.202), ("back", 1.202)):
+    for side, z in (("front", -1.195), ("back", 1.195)):
         for i, x in enumerate((-0.62, -0.05, 0.53)):
             length = (0.30, 0.42, 0.27)[i]
             add_component(scene, f"grain_relief_{side}_{i}",
