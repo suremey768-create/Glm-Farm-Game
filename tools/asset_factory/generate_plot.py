@@ -7,7 +7,7 @@ import numpy as np
 import trimesh
 
 FOOTPRINT = 2.4
-GENERATOR_VERSION = "0.4.2"
+GENERATOR_VERSION = "0.4.3"
 
 def box_mesh(size, bevel):
     hx,hy,hz=(v/2 for v in size); b=min(bevel,hx*.4,hy*.4,hz*.4)
@@ -31,7 +31,7 @@ def paint(mesh,color,rng,variation=.025):
 
 def add_box(scene,name,center,size,color,rng,bevel=None):
     m=box_mesh(size,bevel if bevel is not None else min(size)*.1)
-    m.apply_translation(center); paint(m,color,rng); scene.add_geometry(m,node_name=name,geom_name=name)
+    m.apply_translation(center); paint(m,color,rng,variation=.065); scene.add_geometry(m,node_name=name,geom_name=name)
 
 def add_brace(scene,name,start,end,color,rng):
     a,b=np.asarray(start,float),np.asarray(end,float); d=b-a; length=float(np.linalg.norm(d))
@@ -65,7 +65,7 @@ def soil_surface(res=72):
 def build_plot(seed=7):
     rng=np.random.default_rng(seed); scene=trimesh.Scene()
     # Distinct material palette: dark walnut, warm boards, honey-toned posts.
-    dark=(78,48,29); mid=(158,99,52); light=(204,153,91)
+    dark=(112,69,39); mid=(193,138,75); light=(222,174,105)
     # Underframe skids and tall corner uprights create a new outer silhouette.
     for side,z in (("front",-.78),("back",.78)):
         add_box(scene,f"base_skid_{side}",(0,.065,z),(1.92,.11,.14),dark,rng,.018)
@@ -75,7 +75,7 @@ def build_plot(seed=7):
             add_box(scene,f"corner_upright_{sx}_{sz}",(x,.285,z),(.19,.53,.19),light,rng,.025)
     # Three visible board courses replace the old single thick rail on all four sides.
     for level,y in enumerate((.135,.265,.395),start=1):
-        color={1:(145,91,49),2:(184,126,70),3:(158,99,52)}[level]
+        color={1:(193,138,75),2:(215,161,91),3:(178,119,61)}[level]
         for side,z in (("front",-1.075),("back",1.075)):
             add_box(scene,f"{side}_wall_board_course_{level}",(0,y,z),(2.13,.105,.125),color,rng,.018)
         for side,x in (("left",-1.075),("right",1.075)):
@@ -103,7 +103,7 @@ def build_plot(seed=7):
 
 def main():
     p=argparse.ArgumentParser(description="Generate WorldForge farming plot Level 1.")
-    p.add_argument("--output",type=Path,default=Path("artifacts/farming_plot_level_01_v042.glb"))
+    p.add_argument("--output",type=Path,default=Path("artifacts/farming_plot_level_01_v043.glb"))
     p.add_argument("--seed",type=int,default=7); args=p.parse_args()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     scene=build_plot(args.seed); args.output.write_bytes(scene.export(file_type="glb"))
