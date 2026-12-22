@@ -53,7 +53,7 @@ def soil_surface(res=72):
             f=max(np.exp(-((x+.33)/.17)**2),np.exp(-((x-.33)/.17)**2))
             c=max(np.exp(-((x-v)/.34)**2) for v in (-.66,0,.66))
             tone=1-.06*f+.02*c
-            colors.append((int(126*tone),int(72*tone),int(38*tone),255))
+            colors.append((int(105*tone),int(61*tone),int(34*tone),255))
     for iz in range(res-1):
         for ix in range(res-1):
             a=iz*res+ix; b=a+1; c=a+res; d=c+1
@@ -65,7 +65,7 @@ def soil_surface(res=72):
 def build_plot(seed=7):
     rng=np.random.default_rng(seed); scene=trimesh.Scene()
     # Distinct material palette: dark walnut, warm boards, honey-toned posts.
-    dark=(66,41,27); mid=(119,70,39); light=(166,116,65)
+    dark=(78,48,29); mid=(158,99,52); light=(204,153,91)
     # Underframe skids and tall corner uprights create a new outer silhouette.
     for side,z in (("front",-.78),("back",.78)):
         add_box(scene,f"base_skid_{side}",(0,.065,z),(1.92,.11,.14),dark,rng,.018)
@@ -75,7 +75,7 @@ def build_plot(seed=7):
             add_box(scene,f"corner_upright_{sx}_{sz}",(x,.285,z),(.19,.53,.19),light,rng,.025)
     # Three visible board courses replace the old single thick rail on all four sides.
     for level,y in enumerate((.135,.265,.395),start=1):
-        color={1:(119,70,39),2:(151,94,51),3:(132,76,40)}[level]
+        color={1:(145,91,49),2:(184,126,70),3:(158,99,52)}[level]
         for side,z in (("front",-1.075),("back",1.075)):
             add_box(scene,f"{side}_wall_board_course_{level}",(0,y,z),(2.13,.105,.125),color,rng,.018)
         for side,x in (("left",-1.075),("right",1.075)):
