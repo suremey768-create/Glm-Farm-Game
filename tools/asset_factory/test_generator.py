@@ -18,7 +18,7 @@ class PlotGeneratorTests(unittest.TestCase):
             self.assertIn(name,names)
 
     def test_footprint_and_level_contract(self):
-        self.assertEqual(FOOTPRINT,2.4); self.assertEqual(GENERATOR_VERSION,"0.4.0")
+        self.assertEqual(FOOTPRINT,2.4); self.assertEqual(GENERATOR_VERSION,"0.4.1")
         scene=build_plot(5); bounds=scene.bounds
         self.assertLessEqual(float(bounds[1][0]-bounds[0][0]),FOOTPRINT+.001)
         self.assertLessEqual(float(bounds[1][2]-bounds[0][2]),FOOTPRINT+.001)
