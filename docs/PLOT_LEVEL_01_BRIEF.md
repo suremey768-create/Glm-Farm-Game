@@ -1,69 +1,42 @@
 # Farming Plot — Level 1 Visual Brief
 
-Status: visual concept direction approved by the user; production GLB not yet approved.
+Status: revised timber construction direction implemented in generator v0.4; production GLB still requires user visual acceptance.
 
-## Approved visual concept
+## Approved construction direction
 
-The user approved the overall form shown in the Level 1 concept reference: a square, raised cultivated bed with a sturdy natural-timber retaining frame and a rich, visibly shaped soil surface. This approval is for the overall design direction and proportions only; it is not approval of a generated 3D model.
+A square raised farming bed made from substantial natural timber boards. The visual distinction must come from the construction silhouette, not from extra surface decoration.
 
-The intended art direction is mature semi-realistic with restrained fantasy influence. The asset must look like a believable, usable agricultural bed rendered to a polished professional game-art standard, not a toy or children's illustration.
+## Construction silhouette
 
-### Keep from the concept
+- Fixed 2.4 × 2.4 world-unit footprint, Y-up, origin at center of ground contact.
+- Four visible upright corner posts rising above the wall courses.
+- Three distinct horizontal board courses on each side, with narrow readable separations.
+- Diagonal timber braces at the corners, connecting the posts to the lower wall structure.
+- Two low underframe skids, fully contained inside the footprint.
+- Rich, shaped soil inset inside the timber walls; broad planting ridges and shallow irrigation channels.
+- The outer wall must read as stacked boards and structural joinery, not as one thick rectangular beam.
 
-- Clear square raised-bed silhouette.
-- Sturdy timber retaining frame with crafted beam profiles and credible corner joinery.
-- Natural wood character, restrained weathering, and visible but controlled construction detail.
-- Rich cultivated soil with broad, readable ridges and subtle furrows/channels.
-- Warm, natural, balanced material colors and soft, believable lighting response.
+## Materials and style
 
-### Exclude from the plot asset itself
+Mature semi-realistic with restrained fantasy influence. Natural warm timber with controlled tonal variation and subtle wear; rich dark cultivated soil. Avoid plastic shine, toy-like proportions, excessive metal, decorative clutter, or noisy surface detail.
 
-- Grass, ground cover, rocks, dirt scatter, or any environmental dressing outside the 2 × 2 footprint.
-- Sprouts, seedlings, crops, seeds, or growth-stage elements inside the soil. Crop content remains separate game assets/layers.
-- Decorative clutter, fantasy props, labels, tools, UI elements, or floating level markers.
+## Exclusions
 
-The concept image is a visual direction reference, not a literal modeling specification. Geometry must follow the technical constraints below.
+No crops, sprouts, seeds, grass, rocks, ground cover, tools, signs, flowers, or environmental dressing. Crop growth remains a separate asset/layer.
 
-## Design intent
+## Technical contract
 
-A compact, carefully built starter farming bed. It should feel like a real, usable piece of farm equipment made by a craftsperson, not four plain cubes around a flat brown square.
+- Footprint remains within 2.4 × 2.4 world units.
+- All future levels preserve the same footprint and pivot.
+- Two plots of the same level merge into one plot of the next level; footprint does not grow.
+- Level 1 must be visually accepted before Level 2 or Level 3 is designed.
+- Export standalone GLB and JSON metadata.
+- Record geometry and triangle counts; do not claim mobile performance without profiling.
 
-## Silhouette and construction
+## Acceptance checks
 
-- Square 2.4 × 2.4 world-unit footprint, Y-up, origin centered at ground contact.
-- A low, sturdy timber retaining frame with clearly shaped beams and softened/chamfered edges.
-- Corner joinery should read as intentional construction; avoid oversized caps or obvious decorative bolts.
-- The frame must remain visually secondary to the usable soil surface.
-- Soil should have a convincing cultivated profile: broad, readable planting ridges and shallow irrigation channels, not repeated sharp spikes or a noisy bumpy surface.
-- Keep the bed open and visibly plantable. No plants, seeds, crops, signs, tools, or UI elements.
-
-## Materials
-
-- Timber: warm, slightly weathered natural wood with restrained variation and readable beam faces.
-- Soil: rich dark warm earth, with subtle tonal variation; no speckle noise as a substitute for surface form.
-- Avoid shiny/plastic wood, uniformly orange-brown surfaces, and excessive black metal accents.
-
-## Camera/readability
-
-- Must read clearly from the default isometric game camera and at mobile on-screen size.
-- The outer frame, soil area, planting ridges, and irrigation channels must remain visually separable.
-- Avoid detail that disappears at game scale or creates visual clutter.
-
-## Technical constraints
-
-- Exact same footprint and pivot contract as all future plot levels.
-- Keep all geometry inside the 2.4 × 2.4 footprint.
-- Keep crop and growth stages as separate game assets.
-- Export standalone GLB plus JSON metadata.
-- Record mesh, triangle, and material counts; do not claim mobile performance without profiling.
-
-## Review checklist
-
-1. Does the silhouette look like a finished game asset rather than a blockout?
-2. Does the wood look like constructed timber rather than plain rectangular bars?
-3. Is the soil shape readable without excessive noise?
-4. Can the player distinguish the soil area from the retaining frame at mobile scale?
-5. Does the asset fit the approved mature semi-realistic, mildly stylized art direction?
-6. Are all environmental dressing and crop/growth elements excluded from the plot GLB?
-
-Level 1 is the family reference only after the user explicitly approves the finished 3D asset. Levels 2 and 3 must not be built by merely adding ornaments to an unapproved Level 1.
+1. The silhouette is visibly different from the previous single-rail frame.
+2. Three board courses read separately at the default isometric camera.
+3. Corner posts and diagonal braces look structural, not decorative.
+4. Soil remains clearly plantable and visually separate from the wood.
+5. The asset contains no crops or environmental dressing.
