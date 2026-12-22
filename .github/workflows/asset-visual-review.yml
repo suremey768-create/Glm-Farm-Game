@@ -37,11 +37,23 @@ jobs:
       - name: Install generator dependencies
         run: python -m pip install -r tools/asset_factory/requirements.txt
 
+      - name: Validate inputs
+        shell: bash
+        env:
+          SEED: ${{ inputs.seed }}
+          OUTPUT_NAME: ${{ inputs.output_name }}
+        run: |
+          [[ "$SEED" =~ ^[0-9]+$ ]] || { echo "Seed must be a non-negative integer"; exit 1; }
+          [[ "$OUTPUT_NAME" =~ ^[A-Za-z0-9._-]+\.glb$ ]] || { echo "Output name must be a simple .glb filename"; exit 1; }
+
       - name: Generate GLB
         shell: bash
+        env:
+          SEED: ${{ inputs.seed }}
+          OUTPUT_NAME: ${{ inputs.output_name }}
         run: |
           mkdir -p artifacts
-          python tools/asset_factory/generate_plot.py --output "artifacts/${{ inputs.output_name }}" --seed "${{ inputs.seed }}"
+          python tools/asset_factory/generate_plot.py --output "artifacts/$OUTPUT_NAME" --seed "$SEED"
 
       - name: Set up Node
         uses: actions/setup-node@v4
