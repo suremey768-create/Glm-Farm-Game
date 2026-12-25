@@ -1,7 +1,17 @@
 export type TerrainProject = { version: 1; size: number; heights: number[] };
 export function createTerrain(size: number): TerrainProject {
   if (!Number.isInteger(size) || size < 8 || size > 128) throw new Error('Terrain size must be an integer from 8 to 128.');
-  return { version: 1, size, heights: Array(size * size).fill(0) };
+  const hash = (x: number, z: number) => { const v = Math.sin(x * 127.1 + z * 311.7 + 19.19) * 43758.5453123; return v - Math.floor(v); };
+  const noise = (x: number, z: number, scale: number) => {
+    const gx=x*scale,gz=z*scale,x0=Math.floor(gx),z0=Math.floor(gz),tx=gx-x0,tz=gz-z0,sx=tx*tx*(3-2*tx),sz=tz*tz*(3-2*tz);
+    const a=hash(x0,z0),b=hash(x0+1,z0),c=hash(x0,z0+1),d=hash(x0+1,z0+1);
+    return (a+(b-a)*sx)*(1-sz)+(c+(d-c)*sx)*sz;
+  };
+  const heights = Array.from({length:size*size},(_,i) => {
+    const x=(i%size)/(size-1),z=Math.floor(i/size)/(size-1);
+    return (noise(x,z,3.2)-.5)*.42+(noise(x,z,7.5)-.5)*.12;
+  });
+  return { version: 1, size, heights };
 }
 export function validateTerrain(project: TerrainProject): boolean {
   return project.version === 1 && Number.isInteger(project.size) && project.size >= 8 && project.size <= 128 &&
