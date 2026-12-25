@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/farm-terrain-editor-m1
+      - feature/terrain-natural-surface-v1
   pull_request:
     branches:
       - main
